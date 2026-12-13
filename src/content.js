@@ -49,7 +49,8 @@ export const services = [
   { id: 'ai-films', title: 'AI Films', tag: 'Live action with AI', text: 'Shoot real talent, then build any world around them with AI and VFX.' },
   { id: 'corporate', title: 'Corporate Videos', tag: 'Leadership and culture', text: 'Leadership messages, culture films and event videos that people actually watch.' },
   { id: 'social', title: 'Social and Product Videos', tag: 'Reels, UGC and product', text: 'Fast, sharp content for Reels, Shorts and ecommerce, shot to sell.' },
-  { id: 'post', title: 'Post Production', tag: 'Edit, grade, sound, VFX', text: 'Editing, colour, sound design and VFX, in house and on schedule.' },
+  { id: 'post', title: 'Post Production', tag: 'Edit, grade, sound', text: 'Editing, colour and sound design, in house and on schedule.' },
+  { id: 'vfx', title: 'VFX', tag: 'Compositing, CG, clean up', text: 'Invisible fixes to full CG worlds, composited to sit right in your film.' },
   { id: 'production-services', title: 'Production Services', tag: 'Crew, kit and permits', text: 'Crew, equipment, locations and permits for visiting productions.' },
   { id: 'sea', title: 'Southeast Asia Shoots', tag: 'Indonesia, Thailand, Singapore', text: 'Shoot across Southeast Asia with our own teams in Jakarta, Bangkok and Singapore.' },
 ]
@@ -86,26 +87,27 @@ export const campaigns = [
   w('Sardines', '2025/04/image-24-1.png'), w('Reebok', '2025/04/image-25.png'), w('Skechers', '2025/04/image-26.png'),
 ]
 
-// Directors. Country is only filled where liquidproduction.co states it; [Country] is still to confirm.
-const d = (name, country, known, bio, img, work) => ({ name, country, known, bio, img: img ? (img.startsWith('images/') ? img : CO + img) : null, work })
+// Directors. Each director's base city and the country tab they sit under.
+const BASE = {"Mukti Krishan": ["Mumbai, India", "India"], "Parkpoom Bump": ["Thailand", "Thailand"], "Esham": ["Malaysia", "Malaysia"], "Daniel Skoglund": ["Stockholm, Sweden", "Europe"], "Jamie Muir": ["South coast, United Kingdom", "Europe"], "Aoe Worapol": ["Bangkok, Thailand", "Thailand"], "Bramsky": ["Yogyakarta, Indonesia", "Indonesia"], "Cru": ["Kuala Lumpur, Malaysia", "Malaysia"], "Eric Steinman": ["Los Angeles, USA", "USA"], "Kezia Alexandra": ["Bali, Indonesia", "Indonesia"], "Magellan Rubin": ["Los Angeles, USA", "USA"], "Michale Sewandono": ["Oslo and Amsterdam", "Europe"], "Pambayun": ["Jakarta, Indonesia", "Indonesia"], "Sam Koay": ["Kuala Lumpur, Malaysia", "Malaysia"], "Senry": ["Jakarta, Indonesia", "Indonesia"], "Shinly Fransisca": ["Jakarta, Indonesia", "Indonesia"], "Virgil Farragut": ["Madrid, Spain", "Europe"]}
+const d = (name, known, bio, img, work) => ({ name, country: BASE[name][0], region: BASE[name][1], known, bio, img: img ? (img.startsWith('images/') ? img : CO + img) : null, work })
 export const directors = [
-  d('Mukti Krishan', 'India', 'Advertising, fiction and documentary', 'Award winning writer and director for Disney, Google, Meta and Red Bull. Her documentary Raqs-e-Inquilab was featured on MUBI, and her drama Waagh has travelled to over 25 international festivals.', 'images/team/mukti-1.jpg', ['Disney', 'Google', 'Meta', 'Red Bull']),
-  d('Parkpoom Bump', 'Thailand', 'Lifestyle, humour and CG', 'A Thai director with over two decades in the industry, mixing lifestyle stories and humour with CG and art direction.', '2025/04/image-31.png', ['KFC', 'Grab', 'Twisties', 'Mitsubishi', '7-Eleven']),
-  d('Esham', 'Malaysia', 'Edit led storytelling', 'A director with 17 years across editing, cinematography, casting and scriptwriting, who plans every film from the edit.', null, ['Safi', 'Redoxon', 'Subway', 'Astro']),
-  d('Daniel Skoglund', 'Sweden', 'Fashion, auto and music videos', 'A Stockholm based director known for detailed cinematography and a distinctive visual style.', null, ['Adidas', 'Volvo', 'Samsung', 'Dior']),
-  d('Jamie Muir', 'United Kingdom', 'Tactile, emotive stories', 'Filmmaker and photographer from the south coast of England, making honest stories for cinema, TV and social.', null, ['Ford', 'Land Rover', 'Google', 'Coca-Cola']),
-  d('Aoe Worapol', '[Country]', 'Rhythm, mood and brand visuals', 'A video director with a strong eye for rhythm, mood and striking brand visuals.', '2025/07/image-61.jpg', ['Uniqlo', 'Toyota', 'Pantene', 'Hyundai']),
-  d('Bramsky', '[Country]', 'Bold brand storytelling', 'A creative director known for bold stories across commercials, films and content.', '2025/07/image-73-1.jpg', ['BCA', 'Wardah', 'Chanel Beauty', 'OPPO']),
-  d('Cru', '[Country]', 'Cinematic campaigns', 'A brand video specialist behind cinematic campaigns for food and drink brands.', null, ['Pepsi', "McDonald's", 'KFC', 'Pizza Hut']),
-  d('Eric Steinman', '[Country]', 'Real performances', 'Focused on emotionally genuine performances, equally at home with cinematic and handheld documentary styles.', null, ['Kinder Joy', "McDonald's", 'Huggies', 'Friso']),
-  d('Kezia Alexandra', '[Country]', 'Hospitality and film trailers', 'A creative director with a portfolio of film trailers and hospitality stories.', '2025/09/image-139.png', ['Fleava Films', 'Ayana Segara', 'The Turiya']),
-  d('Magellan Rubin', '[Country]', 'Auto and luxury', 'A creative director known for bold, brand driven commercials.', '2025/08/image-129.png', ['Mercedes-Benz', 'TAG Heuer', 'Puma Motorsport']),
-  d('Michale Sewandono', '[Country]', 'Finance and tech', 'Bold, brand driven stories across commercials, films and content.', '2025/07/image-116.png', ['AXA', 'Nestle', 'LG', 'FWD']),
-  d('Pambayun', '[Country]', 'Food and FMCG', 'Visual storytelling across films, commercials and branded content.', '2025/07/image-81.jpg', ['Pizza Hut', 'Indofood', 'Marugame Udon']),
-  d('Sam Koay', '[Country]', 'Bold brand content', 'A creative director making commercials, films and content for tech, auto and drinks brands.', '2025/08/image-134.png', ['Aquafina', 'Honda', 'Tecno', 'Audi']),
-  d('Senry', '[Country]', 'Sport and lifestyle', 'Bold visuals and brand led storytelling for ads, campaigns and digital.', '2025/05/image-91.png', ['Skechers', 'Reebok']),
-  d('Shinly Fransisca', '[Country]', 'Story led, cinematic', 'Story led, cinematic content for digital and commercial platforms.', '2025/05/image-95.png', ['XL', 'Soyjoy', 'BCA', 'Dulux']),
-  d('Virgil Farragut', '[Country]', 'Auto and telco', 'A creative director known for bold storytelling for global brands.', '2025/08/image-122.png', ['Volkswagen', 'Vodafone', 'Toyota', 'Lamborghini']),
+  d('Mukti Krishan', 'Advertising, fiction and documentary', 'Award winning writer and director for Disney, Google, Meta and Red Bull. Her documentary Raqs-e-Inquilab was featured on MUBI, and her drama Waagh has travelled to over 25 international festivals.', 'images/team/mukti-1.jpg', ['Disney', 'Google', 'Meta', 'Red Bull']),
+  d('Parkpoom Bump', 'Lifestyle, humour and CG', 'A Thai director with over two decades in the industry, mixing lifestyle stories and humour with CG and art direction.', '2025/04/image-31.png', ['KFC', 'Grab', 'Twisties', 'Mitsubishi', '7-Eleven']),
+  d('Esham', 'Edit led storytelling', 'A director with 17 years across editing, cinematography, casting and scriptwriting, who plans every film from the edit.', null, ['Safi', 'Redoxon', 'Subway', 'Astro']),
+  d('Daniel Skoglund', 'Fashion, auto and music videos', 'A Stockholm based director known for detailed cinematography and a distinctive visual style.', null, ['Adidas', 'Volvo', 'Samsung', 'Dior']),
+  d('Jamie Muir', 'Tactile, emotive stories', 'Filmmaker and photographer from the south coast of England, making honest stories for cinema, TV and social.', null, ['Ford', 'Land Rover', 'Google', 'Coca-Cola']),
+  d('Aoe Worapol', 'Rhythm, mood and brand visuals', 'A video director with a strong eye for rhythm, mood and striking brand visuals.', '2025/07/image-61.jpg', ['Uniqlo', 'Toyota', 'Pantene', 'Hyundai']),
+  d('Bramsky', 'Bold brand storytelling', 'A creative director known for bold stories across commercials, films and content.', '2025/07/image-73-1.jpg', ['BCA', 'Wardah', 'Chanel Beauty', 'OPPO']),
+  d('Cru', 'Cinematic campaigns', 'A brand video specialist behind cinematic campaigns for food and drink brands.', null, ['Pepsi', "McDonald's", 'KFC', 'Pizza Hut']),
+  d('Eric Steinman', 'Real performances', 'Focused on emotionally genuine performances, equally at home with cinematic and handheld documentary styles.', null, ['Kinder Joy', "McDonald's", 'Huggies', 'Friso']),
+  d('Kezia Alexandra', 'Hospitality and film trailers', 'A creative director with a portfolio of film trailers and hospitality stories.', '2025/09/image-139.png', ['Fleava Films', 'Ayana Segara', 'The Turiya']),
+  d('Magellan Rubin', 'Auto and luxury', 'A creative director known for bold, brand driven commercials.', '2025/08/image-129.png', ['Mercedes-Benz', 'TAG Heuer', 'Puma Motorsport']),
+  d('Michale Sewandono', 'Finance and tech', 'Bold, brand driven stories across commercials, films and content.', '2025/07/image-116.png', ['AXA', 'Nestle', 'LG', 'FWD']),
+  d('Pambayun', 'Food and FMCG', 'Visual storytelling across films, commercials and branded content.', '2025/07/image-81.jpg', ['Pizza Hut', 'Indofood', 'Marugame Udon']),
+  d('Sam Koay', 'Bold brand content', 'A creative director making commercials, films and content for tech, auto and drinks brands.', '2025/08/image-134.png', ['Aquafina', 'Honda', 'Tecno', 'Audi']),
+  d('Senry', 'Sport and lifestyle', 'Bold visuals and brand led storytelling for ads, campaigns and digital.', '2025/05/image-91.png', ['Skechers', 'Reebok']),
+  d('Shinly Fransisca', 'Story led, cinematic', 'Story led, cinematic content for digital and commercial platforms.', '2025/05/image-95.png', ['XL', 'Soyjoy', 'BCA', 'Dulux']),
+  d('Virgil Farragut', 'Auto and telco', 'A creative director known for bold storytelling for global brands.', '2025/08/image-122.png', ['Volkswagen', 'Vodafone', 'Toyota', 'Lamborghini']),
 ]
 
 export const team = [

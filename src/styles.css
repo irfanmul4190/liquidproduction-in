@@ -99,13 +99,13 @@ em { font-style: normal; color: var(--green) }
 .hero .lead { max-width: 52ch }
 
 /* services */
-.svc-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--line); border-left: 1px solid var(--line) }
-.svc { padding: 32px 28px 30px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); transition: background .3s }
+.svc-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-top: 1px solid var(--line); border-left: 1px solid var(--line) }
+.svc { padding: 28px 22px 26px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); transition: background .3s }
 .svc:hover { background: rgba(16,160,74,.08) }
 .svc-n { font: 600 12px var(--head); letter-spacing: .14em; color: var(--fg2) }
-.svc .h4 { margin-top: 28px; font-size: 24px }
+.svc .h4 { margin-top: 24px; font-size: 21px }
 .svc-grid.is-full .svc { padding: 40px 32px }
-@media (max-width: 960px) { .svc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) } }
+@media (max-width: 1100px) { .svc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) } }
 @media (max-width: 560px) { .svc-grid { grid-template-columns: 1fr } }
 
 /* films (shared video thumbs) */

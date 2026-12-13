@@ -61,7 +61,6 @@ export function Campaigns() {
   )
 }
 
-const regionOf = (c) => (['Sweden', 'United Kingdom'].includes(c) ? 'Europe' : c === '[Country]' ? 'To confirm' : c)
 const initials = (n) => n.split(' ').map((x) => x[0]).slice(0, 2).join('')
 
 export function DirectorCard({ d }) {
@@ -80,16 +79,17 @@ export function DirectorCard({ d }) {
 }
 
 export function DirectorList({ preview }) {
-  const regions = ['All', ...new Set(directors.map((d) => regionOf(d.country)))]
+  const order = ['India', 'Indonesia', 'Thailand', 'Malaysia', 'Europe', 'USA']
+  const regions = ['All', ...order.filter((x) => directors.some((d) => d.region === x))]
   const [r, setR] = useState('All')
   if (preview) return <div className="dirs">{directors.filter((d) => d.img).slice(0, 4).map((d) => <DirectorCard key={d.name} d={d} />)}</div>
-  const list = directors.filter((d) => r === 'All' || regionOf(d.country) === r)
+  const list = directors.filter((d) => r === 'All' || d.region === r)
   return (
     <>
       <div className="tabs" role="group" aria-label="Directors by country">
         {regions.map((x) => (
           <button key={x} type="button" aria-pressed={r === x} className={'tab' + (r === x ? ' is-on' : '')} onClick={() => setR(x)}>
-            {x} <span>{x === 'All' ? directors.length : directors.filter((d) => regionOf(d.country) === x).length}</span>
+            {x} <span>{x === 'All' ? directors.length : directors.filter((d) => d.region === x).length}</span>
           </button>
         ))}
       </div>

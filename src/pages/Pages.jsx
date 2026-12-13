@@ -71,7 +71,7 @@ export function Works() {
 export function Directors() {
   return (
     <>
-      <Intro label="Directors" title={<>Our <em>directors.</em></>}>Directors from India, Southeast Asia and Europe, grouped by country. Pick the voice that fits your story.</Intro>
+      <Intro label="Directors" title={<>Our <em>directors.</em></>}>Directors from India, Southeast Asia, Europe and the USA, grouped by where they're based. Pick the voice that fits your story.</Intro>
       <section className="sec"><div className="wrap"><DirectorList /></div></section>
       <Cta />
     </>
