@@ -215,3 +215,13 @@ html.modal-open { overflow: hidden }
 .wa-float svg { width: 28px; height: 28px }
 .wa-float:hover { transform: scale(1.08) }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important } }
+
+/* hero: Now in Mumbai */
+.hero-kicker { display: flex; align-items: center; gap: 12px; margin: 0 0 18px; font: 700 13px/1 var(--head); letter-spacing: .2em; text-transform: uppercase; color: var(--fg) }
+.pulse { width: 10px; height: 10px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 0 rgba(16,160,74,.6); animation: pulse 2s infinite }
+@keyframes pulse { to { box-shadow: 0 0 0 14px rgba(16,160,74,0) } }
+.hero-h1 { font-size: clamp(56px, 11vw, 168px); line-height: .9 }
+.hero-cities { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 8px 0 0; font: 600 13px/1 var(--head); letter-spacing: .16em; text-transform: uppercase; color: var(--fg2) }
+.hero-cities b { color: var(--green); font-weight: 800 }
+.hero-cities span::before { content: "·"; margin-right: 22px; color: var(--line) }
+.hero-cities b + span::before { color: var(--fg2) }

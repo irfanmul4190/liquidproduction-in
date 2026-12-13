@@ -11,9 +11,10 @@ export default function Home() {
         <img className="hero-bg" src={`https://i.ytimg.com/vi/${showreel.id}/maxresdefault.jpg`} alt="" />
         <img className="hero-ring" src="images/liquid-mark-green.png" alt="" aria-hidden="true" />
         <div className="wrap hero-in">
-          <Label>Mumbai · Jakarta · Bangkok · Singapore</Label>
-          <h1 className="h1">Films that flow <em>like water.</em></h1>
-          <p className="lead">{about.short} End to end video production from India and across Southeast Asia.</p>
+          <p className="hero-kicker"><span className="pulse" aria-hidden="true" />LiQuid Production India</p>
+          <h1 className="h1 hero-h1">Now in <em>Mumbai.</em></h1>
+          <p className="lead">Southeast Asia's production network now makes films from Mumbai. End to end TVCs, films, documentaries and AI films, with our teams in Jakarta, Bangkok and Singapore behind every shoot.</p>
+          <p className="hero-cities"><b>Mumbai</b><span>Jakarta</span><span>Bangkok</span><span>Singapore</span></p>
           <div className="btns">
             <button type="button" className="btn btn-green" onClick={() => setV(showreel)}><span aria-hidden="true">▶</span> Play Showreel</button>
             <a className="btn btn-line" href="#contact">Start a Project</a>
