@@ -21,7 +21,7 @@ function Header({ slug }) {
     <header className={'hdr' + (scrolled || slug !== 'home' ? ' is-solid' : '') + (open ? ' is-open' : '')}>
       <div className="wrap hdr-row">
         <a href="#home" className="brand" aria-label="LiQuid Production India home">
-          <img src="images/liquid-mark-white.png" alt="" />
+          <img src="images/liquid-mark-green.png" alt="" />
           <span className="brand-text">LiQuid Production <b>India</b></span>
         </a>
         <button className="burger" aria-expanded={open} aria-controls="nav" onClick={() => setOpen(!open)}><span className="sr">Menu</span><i /><i /></button>
@@ -45,7 +45,7 @@ function Footer() {
         </a>
         <div className="ftr-grid">
           <div className="ftr-brand">
-            <img src="images/liquid-logo-cities-white.png" alt="LiQuid Production. Bangkok, Jakarta, Singapore, Mumbai" />
+            <img src="images/liquid-logo-cities-green.png" alt="LiQuid Production. Bangkok, Jakarta, Singapore, Mumbai" />
           </div>
           {contact.offices.map((o) => (
             <div key={o.city} className="ftr-office">
@@ -54,14 +54,14 @@ function Footer() {
             </div>
           ))}
         </div>
-        <div className="ftr-base">
+      </div>
+      <div className="ftr-bar"><div className="wrap ftr-base">
           <p>© 2026 LiQuid Production India</p>
           <p className="ftr-social">
             <a href={`https://wa.me/${contact.whatsapp}`} target="_blank" rel="noopener">WhatsApp {contact.phone}</a>
             {contact.socials.map((s) => <a key={s.label} href={s.href} target="_blank" rel="noopener">{s.label}</a>)}
           </p>
-        </div>
-      </div>
+      </div></div>
     </footer>
   )
 }
