@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 import { about, showreel, locations } from '../content.js'
 import { VideoModal } from '../components/Video.jsx'
-import { Head, Label, ServiceGrid, Films, DirectorList, Locations, PartnerBlock, ClientWall, Offices } from './Parts.jsx'
+import { Head, Label, ServiceGrid, Films, DirectorList, Locations, PartnerBlock, Offices } from './Parts.jsx'
 
 export default function Home() {
   const [v, setV] = useState(null)
@@ -68,12 +68,6 @@ export default function Home() {
         <div className="wrap"><PartnerBlock /></div>
       </section>
 
-      <section className="sec">
-        <div className="wrap">
-          <Head label="Our clients" title="Trusted by brands across the region." link={['All clients', '#clients']} />
-          <ClientWall limit={24} />
-        </div>
-      </section>
 
       <section className="sec sec-alt">
         <div className="wrap split">

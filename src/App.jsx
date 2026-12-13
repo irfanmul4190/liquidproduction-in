@@ -1,11 +1,11 @@
 import React, { useEffect, useState } from 'react'
 import { menu, contact } from './content.js'
 import Home from './pages/Home.jsx'
-import { About, Services, Works, Directors, Partner, Clients, Contact } from './pages/Pages.jsx'
+import { About, Services, Works, Directors, Partner, Contact } from './pages/Pages.jsx'
 
 // Simple hash router: #directors shows that page, no hash shows home.
-const routes = { home: Home, about: About, services: Services, works: Works, directors: Directors, partner: Partner, clients: Clients, contact: Contact }
-const titles = { about: 'About', services: 'Services', works: 'Works', directors: 'Directors', partner: 'Partner', clients: 'Clients', contact: 'Contact' }
+const routes = { home: Home, about: About, services: Services, works: Works, directors: Directors, partner: Partner, contact: Contact }
+const titles = { about: 'About', services: 'Services', works: 'Works', directors: 'Directors', partner: 'Partner', contact: 'Contact' }
 const slugOf = () => { const h = window.location.hash.replace(/^#/, ''); return routes[h] ? h : 'home' }
 
 function Header({ slug }) {

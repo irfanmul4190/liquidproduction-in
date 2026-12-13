@@ -27,7 +27,6 @@ export const menu = [
   { label: 'Works', href: '#works' },
   { label: 'Directors', href: '#directors' },
   { label: 'Partner', href: '#partner' },
-  { label: 'Clients', href: '#clients' },
   { label: 'Contact', href: '#contact' },
 ]
 

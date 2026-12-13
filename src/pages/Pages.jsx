@@ -1,6 +1,6 @@
 import React from 'react'
 import { about, locations } from '../content.js'
-import { Head, Label, ServiceGrid, Films, Campaigns, DirectorList, Team, PartnerBlock, ClientWall, Locations, Offices, ContactForm } from './Parts.jsx'
+import { Head, Label, ServiceGrid, Films, Campaigns, DirectorList, Team, PartnerBlock, Locations, Offices, ContactForm } from './Parts.jsx'
 
 const Intro = ({ label, title, children }) => (
   <section className="sec intro">
@@ -83,16 +83,6 @@ export function Partner() {
     <>
       <Intro label="Partner" title={<>Our studio <em>partner.</em></>} />
       <section className="sec sec-green"><div className="wrap"><PartnerBlock /></div></section>
-      <Cta />
-    </>
-  )
-}
-
-export function Clients() {
-  return (
-    <>
-      <Intro label="Our clients" title={<>Brands we've <em>worked with.</em></>}>Across Southeast Asia, from FMCG and finance to fashion and auto.</Intro>
-      <section className="sec"><div className="wrap"><ClientWall /></div></section>
       <Cta />
     </>
   )
