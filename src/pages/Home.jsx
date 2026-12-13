@@ -5,15 +5,22 @@ import { Head, Label, ServiceGrid, Films, DirectorList, Locations, PartnerBlock,
 
 export default function Home() {
   const [v, setV] = useState(null)
+  const reduced = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
   return (
     <>
       <section className="hero">
         <img className="hero-bg" src={`https://i.ytimg.com/vi/${showreel.id}/maxresdefault.jpg`} alt="" />
-        <img className="hero-ring" src="images/liquid-mark-green.png" alt="" aria-hidden="true" />
+        {!reduced && (
+          <div className="hero-video" aria-hidden="true">
+            <iframe
+              src={`https://www.youtube-nocookie.com/embed/${showreel.id}?autoplay=1&mute=1&loop=1&playlist=${showreel.id}&controls=0&playsinline=1&rel=0&modestbranding=1&disablekb=1&iv_load_policy=3`}
+              title="LiQuid showreel playing in the background" allow="autoplay; encrypted-media" tabIndex={-1} />
+          </div>
+        )}
         <div className="wrap hero-in">
-          <p className="hero-kicker"><span className="pulse" aria-hidden="true" />LiQuid Production India</p>
-          <h1 className="h1 hero-h1">Now in <em>Mumbai.</em></h1>
-          <p className="lead">Southeast Asia's production network now makes films from Mumbai. End to end TVCs, films, documentaries and AI films, with our teams in Jakarta, Bangkok and Singapore behind every shoot.</p>
+          <p className="hero-kicker"><span className="pulse" aria-hidden="true" />Now in Mumbai</p>
+          <h1 className="h1 hero-h1">LiQuid Production opens its doors in <em>India.</em></h1>
+          <p className="hero-sub">Quality production, VFX and a gateway to Southeast Asia.</p>
           <p className="hero-cities"><b>Mumbai</b><span>Jakarta</span><span>Bangkok</span><span>Singapore</span></p>
           <div className="btns">
             <button type="button" className="btn btn-green" onClick={() => setV(showreel)}><span aria-hidden="true">▶</span> Play Showreel</button>

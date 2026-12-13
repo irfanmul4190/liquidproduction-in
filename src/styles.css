@@ -239,3 +239,11 @@ html.modal-open { overflow: hidden }
 .hero .btn-line { color: #F0F0F0; border-color: rgba(240,240,240,.45) }
 .hero-ring { opacity: .35 }
 .sec-green .btn-green { background: #fff; color: var(--green-d) } .sec-green .btn-green:hover { background: #E8F5EC }
+
+/* hero: showreel playing behind the headline */
+.hero { min-height: min(100vh, 920px) }
+.hero-video { position: absolute; inset: 0; overflow: hidden; pointer-events: none }
+.hero-video iframe { position: absolute; top: 50%; left: 50%; width: max(100%, 177.78vh); height: max(100%, 56.25vw); min-height: 100%; transform: translate(-50%, -50%); border: 0; opacity: .75 }
+.hero::after { z-index: 1; background: linear-gradient(180deg, rgba(11,11,11,.35) 0%, rgba(11,11,11,.15) 35%, rgba(11,11,11,.85) 100%) }
+.hero-h1 { font-size: clamp(42px, 7vw, 112px); line-height: .95; max-width: 14ch; text-shadow: 0 2px 30px rgba(0,0,0,.35) }
+.hero-sub { font: 500 clamp(18px, 2vw, 26px)/1.35 var(--head); color: #F0F0F0; margin: 0 0 22px; max-width: 34ch }
