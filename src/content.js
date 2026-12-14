@@ -6,8 +6,8 @@ const CO = 'https://liquidproduction.co/wp-content/uploads/'
 export const YT_CHANNEL = 'https://www.youtube.com/@liquidproduction5413/videos'
 
 export const contact = {
-  phone: '+91 98705 19429',
-  whatsapp: '919870519429',
+  phone: '+91 80975 19429',
+  whatsapp: '918097519429',
   offices: [
     { city: 'Mumbai', country: 'India', address: '[Full address], Andheri West, Mumbai', home: true },
     { city: 'Jakarta', country: 'Indonesia', address: 'Jl. Bungur No.12A, RT.3/RW.4, Bangka, Kec. Mampang Prpt., Jakarta Selatan 12730' },
