@@ -67,7 +67,8 @@ export function DirectorCard({ d }) {
   return (
     <article className="dir">
       <figure className="dir-img">
-        {d.img ? <img src={d.img} alt={d.name} loading="lazy" /> : <span className="ph-init" aria-hidden="true">{initials(d.name)}</span>}
+        {d.img ? <img src={d.img} alt={d.still ? `Still from ${d.name}'s work` : d.name} loading="lazy" /> : <span className="ph-init" aria-hidden="true">{initials(d.name)}</span>}
+        {d.img && d.still && <span className="still-tag">Still from their work</span>}
       </figure>
       <p className="tag">{d.country}</p>
       <h3 className="h4">{d.name}</h3>
