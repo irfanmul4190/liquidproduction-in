@@ -9,7 +9,7 @@ export const contact = {
   phone: '+91 80975 19429',
   whatsapp: '918097519429',
   offices: [
-    { city: 'Mumbai', country: 'India', address: '[Full address], Andheri West, Mumbai', home: true },
+    { city: 'Mumbai', country: 'India', address: 'Unit 804, 4RQM+544, Link Rd, Veera Desai Industrial Estate, Andheri West, Mumbai, Maharashtra 400053, India', home: true },
     { city: 'Jakarta', country: 'Indonesia', address: 'Jl. Bungur No.12A, RT.3/RW.4, Bangka, Kec. Mampang Prpt., Jakarta Selatan 12730' },
     { city: 'Bangkok', country: 'Thailand', address: '1417 Town In Town Village, Soi Ladprao 94 (Panjamit), Phlabphla, Wang Thonglang, Bangkok 10310' },
     { city: 'Singapore', country: 'Singapore', address: '10 Anson Road, #14-06, International Plaza, Singapore 079903' },
