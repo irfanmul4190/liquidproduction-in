@@ -74,6 +74,13 @@ export function DirectorCard({ d }) {
       <p className="dir-known">{d.known}</p>
       <p className="p">{d.bio}</p>
       {d.work && <p className="chips">{d.work.map((w) => <span key={w} className="chip">{w}</span>)}</p>}
+      {d.links && (
+        <div className="dir-reels">
+          <p className="tag">Watch the reels</p>
+          <p className="chips">{d.links.reels.map(([l, h]) => <a key={h} className="chip chip-link" href={h} target="_blank" rel="noopener">{l} <span aria-hidden="true">↗</span></a>)}</p>
+          <p className="dir-more">{d.links.more.map(([l, h]) => <a key={h} href={h} target="_blank" rel="noopener">{l} →</a>)}</p>
+        </div>
+      )}
     </article>
   )
 }
